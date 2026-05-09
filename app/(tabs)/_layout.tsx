@@ -1,35 +1,81 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { Image, View } from "react-native";
+import { home } from "@/constans/icons";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const IconWithBackground = ({ icon, color, size, focused }) => (
+  <View
+    style={{
+      width: size + 16,
+      height: size + 16,
+      justifyContent: "center",
+      alignItems: "center",
+      borderRadius: (size + 16) / 2,
+      backgroundColor: focused ? "orange" : "transparent",
+    }}
+  >
+    <Image
+      source={icon}
+      style={{ width: size, height: size, tintColor: color }}
+    />
+  </View>
+);
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+const TabsLayout = () => (
+  <Tabs
+    screenOptions={{
+      headerShown: false,
 
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
-}
+      tabBarStyle: {
+        height: 70,
+        marginVertical: 10,
+        marginHorizontal: 10,
+        borderRadius: 25,
+        backgroundColor: "black",
+      },
+      tabBarActiveTintColor: "white",
+    }}
+  >
+   
+   
+   {/*tabs for home*/}
+    <Tabs.Screen
+      name="index"
+      options={{
+        title: "Home",
+        tabBarIcon: ({ color, size, focused }) => (
+          <IconWithBackground
+            icon={home}
+            color={color}
+            size={size}
+            focused={focused}
+          />
+        ),
+      }}
+    />
+
+
+
+    {/*tabs for insights*/}
+    <Tabs.Screen name="insights" options={{ title: "Insights" }} />
+
+
+
+    
+    {/*tabs for settings*/}
+    <Tabs.Screen name="settings" options={{ title: "Settings" }} />
+
+
+
+    
+    {/*tabs for subscriptions*/}
+    <Tabs.Screen name="subcriptions" options={{ title: "Subscriptions" }} />
+
+
+
+
+    
+    <Tabs.Screen name="subscriptions/[id]" options={{ href: null }} />
+  </Tabs>
+);
+
+export default TabsLayout;
